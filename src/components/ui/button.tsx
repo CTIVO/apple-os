@@ -18,6 +18,11 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        neon: "bg-hotspot-gradient text-primary-foreground neon-glow hover:animate-pulse-glow border-2 border-primary/30",
+        premium: "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300",
+        arcade: "bg-neon-green text-black font-bold border-2 border-neon-green/50 hover:bg-neon-green/80 hover:border-neon-green retro-border",
+        vip: "bg-card text-foreground border-2 border-accent hover:bg-accent/10 hover:border-accent/80 transition-all duration-300",
+        street: "bg-neon-orange text-black font-bold hover:bg-neon-orange/80 shadow-lg hover:shadow-neon-orange/50",
       },
       size: {
         default: "h-10 px-4 py-2",
