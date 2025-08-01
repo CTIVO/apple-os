@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone OS 1</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+</head>
+<body>
+    <div class="device">
+        <div class="screen">
+            
+            
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-left">
+                    <span class="wifi-icon"></span>
+                </div>
+                <div class="status-center">
+                    <span id="statusTime"></span>
+                </div>
+                <div class="status-right">
+                    <span class="battery-icon"></span>
+                </div>
+            </div>
+            
+            <div class="lock-screen" id="lock-screen">
+                <div class="lock-screen-top">
+                    <div id="lockScreenTime" class="lock-screen-time"></div>
+                    <div id="lockScreenDate" class="lock-screen-date"></div>
+                </div>
+                <div class="lock-screen-bottom">
+                    <div class="unlock-slider" id="unlock-slider">
+                        <div class="slider-thumb" id="slider-thumb">›</div>
+                        <div class="slider-track">
+                            <div class="unlock-text-container">
+                                <span class="unlock-text">slide to unlock</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-screen">
+                <!-- Page 1 -->
+                <div class="app-grid page-1" id="page1">
+                    <div class="app-container">
+                        <div class="app-icon phone-icon" data-app="phone"></div>
+                        <div class="app-label">Phone</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon mail-icon" data-app="mail"></div>
+                        <div class="app-label">Mail</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon safari-icon" data-app="safari"></div>
+                        <div class="app-label">Safari</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon ipod-icon" data-app="ipod"></div>
+                        <div class="app-label">iPod</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon messages-icon" data-app="messages"></div>
+                        <div class="app-label">Messages</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon photos-icon" data-app="photos"></div>
+                        <div class="app-label">Photos</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon camera-icon" data-app="camera"></div>
+                        <div class="app-label">Camera</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon settings-icon" data-app="settings"></div>
+                        <div class="app-label">Settings</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon notes-icon" data-app="notes"></div>
+                        <div class="app-label">Notes</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon maps-icon" data-app="maps"></div>
+                        <div class="app-label">Maps</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon stocks-icon" data-app="stocks"></div>
+                        <div class="app-label">Stocks</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon weather-icon" data-app="weather"></div>
+                        <div class="app-label">Weather</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon youtube-icon" data-app="youtube"></div>
+                        <div class="app-label">YouTube</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon calculator-icon" data-app="calculator"></div>
+                        <div class="app-label">Calculator</div>
+                    </div>
+                </div>
+                
+                <!-- Page 2 -->
+                <div class="app-grid page-2" id="page2">
+                    <div class="app-container">
+                        <div class="app-icon instagram-icon" data-app="instagram"></div>
+                        <div class="app-label">Instagram</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon appstore-icon" data-app="appstore"></div>
+                        <div class="app-label">App Store</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon info-icon" data-app="info"></div>
+                        <div class="app-label">Info</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon flappybird-icon" data-app="flappybird"></div>
+                        <div class="app-label">Flappy Bird</div>
+                    </div>
+                    <div class="app-container">
+                        <div class="app-icon chess-icon" data-app="chess"></div>
+                        <div class="app-label">Chess</div>
+                    </div>
+                </div>
+                
+                <!-- Page indicators -->
+                <div class="page-indicators">
+                    <div class="indicator active" data-page="1"></div>
+                    <div class="indicator" data-page="2"></div>
+                </div>
+            </div>
+            
+            <div class="dock">
+                <div class="dock-app">
+                    <div class="app-icon phone-icon" data-app="phone"></div>
+                    <div class="dock-label">Phone</div>
+                </div>
+                <div class="dock-app">
+                    <div class="app-icon mail-icon" data-app="mail"></div>
+                    <div class="dock-label">Mail</div>
+                </div>
+                <div class="dock-app">
+                    <div class="app-icon safari-icon" data-app="safari"></div>
+                    <div class="dock-label">Safari</div>
+                </div>
+                <div class="dock-app">
+                    <div class="app-icon ipod-icon" data-app="ipod"></div>
+                    <div class="dock-label">iPod</div>
+                </div>
+            </div>
+            
+            <!-- App Screens -->
+            <div class="app-screen" id="calculator-screen">
+                <div class="app-content calculator-content">
+                    <div class="calc-display-container">
+                        <div class="calc-display" id="calcDisplay">0</div>
+                    </div>
+                    <div class="calculator-grid">
+                        <button class="calc-btn function" id="calcClearBtn" onclick="clearCalc()">AC</button>
+                        <button class="calc-btn function" onclick="calcInput('±')">±</button>
+                        <button class="calc-btn function" onclick="calcInput('%')">%</button>
+                        <button class="calc-btn operator" onclick="calcInput('÷')">÷</button>
+
+                        <button class="calc-btn number" onclick="calcInput('7')">7</button>
+                        <button class="calc-btn number" onclick="calcInput('8')">8</button>
+                        <button class="calc-btn number" onclick="calcInput('9')">9</button>
+                        <button class="calc-btn operator" onclick="calcInput('×')">×</button>
+
+                        <button class="calc-btn number" onclick="calcInput('4')">4</button>
+                        <button class="calc-btn number" onclick="calcInput('5')">5</button>
+                        <button class="calc-btn number" onclick="calcInput('6')">6</button>
+                        <button class="calc-btn operator" onclick="calcInput('-')">-</button>
+
+                        <button class="calc-btn number" onclick="calcInput('1')">1</button>
+                        <button class="calc-btn number" onclick="calcInput('2')">2</button>
+                        <button class="calc-btn number" onclick="calcInput('3')">3</button>
+                        <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+
+                        <button class="calc-btn number zero" onclick="calcInput('0')">0</button>
+                        <button class="calc-btn number" onclick="calcInput('.')">.</button>
+                        <button class="calc-btn operator" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="phone-screen">
+                <div class="phone-header-bar">
+                    <span class="phone-header-title" id="phoneHeaderTitle">Favorites</span>
+                    <button class="phone-add-button" id="phoneAddButton">+</button>
+                </div>
+        
+                <div class="phone-content-container">
+                    <!-- Favorites View -->
+                    <div class="phone-view active" id="phone-view-favorites">
+                        <p class="phone-info-text">No Favorites</p>
+                    </div>
+        
+                    <!-- Recents View -->
+                    <div class="phone-view" id="phone-view-recents">
+                         <p class="phone-info-text">No Recents</p>
+                    </div>
+        
+                    <!-- Contacts View -->
+                    <div class="phone-view" id="phone-view-contacts">
+                         <div class="contact-list" id="contact-list">
+                            <div class="contact-group">
+                                <div class="contact-group-header">A</div>
+                                <div class="contact-item">
+                                    <div class="contact-name">Anna Haro</div>
+                                </div>
+                            </div>
+                            <div class="contact-group">
+                                <div class="contact-group-header">B</div>
+                                <div class="contact-item">
+                                    <div class="contact-name">Daniel Higgins Jr.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <!-- Keypad View -->
+                    <div class="phone-view" id="phone-view-keypad">
+                        <div class="phone-display-area">
+                            <div class="phone-display" id="phoneDisplay"></div>
+                        </div>
+                        <div class="phone-keypad">
+                            <div class="keypad-row">
+                                <div class="keypad-btn" onclick="phoneInput('1')"><span class="keypad-number">1</span><span class="keypad-letters">&nbsp;</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('2')"><span class="keypad-number">2</span><span class="keypad-letters">ABC</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('3')"><span class="keypad-number">3</span><span class="keypad-letters">DEF</span></div>
+                            </div>
+                            <div class="keypad-row">
+                                <div class="keypad-btn" onclick="phoneInput('4')"><span class="keypad-number">4</span><span class="keypad-letters">GHI</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('5')"><span class="keypad-number">5</span><span class="keypad-letters">JKL</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('6')"><span class="keypad-number">6</span><span class="keypad-letters">MNO</span></div>
+                            </div>
+                            <div class="keypad-row">
+                                <div class="keypad-btn" onclick="phoneInput('7')"><span class="keypad-number">7</span><span class="keypad-letters">PQRS</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('8')"><span class="keypad-number">8</span><span class="keypad-letters">TUV</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('9')"><span class="keypad-number">9</span><span class="keypad-letters">WXYZ</span></div>
+                            </div>
+                            <div class="keypad-row">
+                                <div class="keypad-btn special" onclick="phoneInput('*')"><span class="keypad-number">*</span></div>
+                                <div class="keypad-btn" onclick="phoneInput('0')"><span class="keypad-number">0</span><span class="keypad-letters">+</span></div>
+                                <div class="keypad-btn special" onclick="phoneInput('#')"><span class="keypad-number">#</span></div>
+                            </div>
+                        </div>
+                        <div class="phone-call-actions">
+                            <div class="call-button" onclick="makeCall()">
+                                <div class="call-icon">📞</div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <!-- Voicemail View -->
+                    <div class="phone-view" id="phone-view-voicemail">
+                         <p class="phone-info-text">No Voicemail</p>
+                    </div>
+                </div>
+        
+                <div class="phone-tab-bar">
+                    <div class="phone-tab active" data-view="favorites">
+                        <div class="phone-tab-icon">★</div>
+                        <div class="phone-tab-label">Favorites</div>
+                    </div>
+                    <div class="phone-tab" data-view="recents">
+                        <div class="phone-tab-icon">🕐</div>
+                        <div class="phone-tab-label">Recents</div>
+                    </div>
+                    <div class="phone-tab" data-view="contacts">
+                        <div class="phone-tab-icon">👤</div>
+                        <div class="phone-tab-label">Contacts</div>
+                    </div>
+                    <div class="phone-tab" data-view="keypad">
+                        <div class="phone-tab-icon">⌨</div>
+                        <div class="phone-tab-label">Keypad</div>
+                    </div>
+                    <div class="phone-tab" data-view="voicemail">
+                        <div class="phone-tab-icon">🎙</div>
+                        <div class="phone-tab-label">Voicemail</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="mail-screen">
+                <div class="app-content mail-content">
+                    <div class="mail-list-view">
+                        <div class="mail-header-bar">
+                            <button class="mail-edit-btn">Edit</button>
+                            <span class="mail-title">Inbox</span>
+                            <button class="mail-compose-btn">✉️</button>
+                        </div>
+                        <div class="mail-search-bar">
+                            <input type="text" placeholder="Search Inbox">
+                        </div>
+                        <div class="mail-list">
+                            <div class="conversation-cell" onclick="openMailThread('siri')">
+                                <div class="cell-content">
+                                    <div class="contact-name">Apple</div>
+                                    <div class="message-preview">What can I help you with?</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                            <div class="conversation-cell" onclick="openMailThread('appleseed')">
+                                <div class="cell-content">
+                                    <div class="contact-name">John Appleseed</div>
+                                    <div class="message-preview">Hey, are we still on for the trip next week? Let me know!</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <div class="mail-time"></div>
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                            <div class="conversation-cell" onclick="openMailThread('jobs')">
+                                <div class="cell-content">
+                                    <div class="contact-name">Steve Jobs</div>
+                                    <div class="message-preview">We're making the bubbles perfectly round</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <div class="mail-time"></div>
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mail-detail-view" style="display: none;">
+                        <div class="mail-header-bar">
+                            <button class="mail-back-btn" onclick="closeMailThread()">‹ Inbox</button>
+                            <span class="mail-title" id="mail-detail-title"></span>
+                            <div class="mail-nav-arrows">
+                                <button>↑</button>
+                                <button>↓</button>
+                            </div>
+                        </div>
+                        <div class="mail-detail-header">
+                            <div class="mail-detail-subject" id="mail-detail-subject"></div>
+                            <div class="mail-detail-from" id="mail-detail-from"></div>
+                            <div class="mail-detail-to" id="mail-detail-to"></div>
+                        </div>
+                        <div class="mail-detail-body" id="mail-detail-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="safari-screen">
+                <div class="app-content safari-content">
+                    <!-- Top Bar with URL -->
+                    <div class="safari-top-bar">
+                        <div class="safari-nav-buttons">
+                            <button id="safari-back-btn" class="safari-nav-btn back" disabled>‹</button>
+                            <button id="safari-forward-btn" class="safari-nav-btn forward" disabled>›</button>
+                        </div>
+                        <div class="safari-url-bar">
+                            <input type="text" id="safari-url-input" placeholder="Search or enter address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <div id="safari-reload-btn" class="safari-reload-icon" style="display: none;">⟳</div>
+                            <div id="safari-stop-btn" class="safari-stop-icon" style="display: none;">×</div>
+                        </div>
+                    </div>
+
+                    <!-- Webpage Content -->
+                    <div class="safari-webpage-container">
+                        <div class="safari-startpage" id="safari-startpage">
+                            <div class="google-logo">
+                                <span class="g-blue">G</span><span class="o-red">o</span><span class="o-yellow">o</span><span class="g-blue">g</span><span class="l-green">l</span><span class="e-red">e</span>
+                            </div>
+                            <div class="google-search-box">
+                                <input type="text" id="safari-search-input" value="iOS 6">
+                                <button class="google-search-btn" id="safari-search-btn">
+                                    <div class="magnifying-glass"></div>
+                                </button>
+                            </div>
+                        </div>
+                        <iframe id="safari-iframe" sandbox="allow-forms allow-modals allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                    </div>
+
+                    <!-- Bottom Toolbar -->
+                    <div class="safari-bottom-toolbar">
+                        <div class="safari-toolbar-item">
+                            <img src="safari_share_icon.png" alt="Share">
+                        </div>
+                         <div class="safari-toolbar-item">
+                            <img src="safari_bookmark_icon.png" alt="Bookmarks">
+                        </div>
+                        <div class="safari-toolbar-item">
+                            <img src="safari_tabs_icon.png" alt="Tabs">
+                            <span class="tab-count">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="ipod-screen">
+                <div class="app-content ipod-content">
+                    <div class="ipod-main-view">
+                        <div class="ipod-header-bar">
+                            <span class="ipod-title">Your Music</span>
+                        </div>
+                        <div class="ipod-segmented-control">
+                            <div class="ipod-segment">Playlists</div>
+                            <div class="ipod-segment">Artists</div>
+                            <div class="ipod-segment active">Songs</div>
+                            <div class="ipod-segment"></div>
+                        </div>
+                        <div class="ipod-song-list">
+                            <div class="ipod-song-item" onclick="openNowPlaying('Here Comes The Sun', 'The Beatles', 'https://source.unsplash.com/random/240x240?sun,yellow')">
+                                <div class="song-info">
+                                    <div class="song-title">Here Comes The Sun</div>
+                                    <div class="song-artist">The Beatles</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                            <div class="ipod-song-item" onclick="openNowPlaying('Stairway to Heaven', 'Led Zeppelin - Led Zeppelin IV', 'https://source.unsplash.com/random/240x240?rock,albumart')">
+                                <div class="song-info">
+                                    <div class="song-title">Stairway to Heaven</div>
+                                    <div class="song-artist">Led Zeppelin</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                            <div class="ipod-song-item" onclick="openNowPlaying('Bohemian Rhapsody', 'Queen - A Night at the Opera', 'https://source.unsplash.com/random/240x240?opera,silhouette')">
+                                <div class="song-info">
+                                    <div class="song-title">Bohemian Rhapsody</div>
+                                    <div class="song-artist">Queen</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                            <div class="ipod-song-item" onclick="openNowPlaying('Like a Rolling Stone', 'Bob Dylan - Highway 61 Revisited', 'https://source.unsplash.com/random/240x240?road,acoustic')">
+                                <div class="song-info">
+                                    <div class="song-title">Like a Rolling Stone</div>
+                                    <div class="song-artist">Bob Dylan</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                            <div class="ipod-song-item" onclick="openNowPlaying('Smells Like Teen Spirit', 'Nirvana - Nevermind', 'https://source.unsplash.com/random/240x240?grunge,water')">
+                                <div class="song-info">
+                                    <div class="song-title">Smells Like Teen Spirit</div>
+                                    <div class="song-artist">Nirvana</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                            <div class="ipod-song-item" onclick="openNowPlaying('Hotel California', 'Eagles - Hotel California', 'https://source.unsplash.com/random/240x240?hotel,california')">
+                                <div class="song-info">
+                                    <div class="song-title">Hotel California</div>
+                                    <div class="song-artist">Eagles</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                             <div class="ipod-song-item" onclick="openNowPlaying('Billie Jean', 'Michael Jackson - Thriller', 'https://source.unsplash.com/random/240x240?moonwalk,glove')">
+                                <div class="song-info">
+                                    <div class="song-title">Billie Jean</div>
+                                    <div class="song-artist">Michael Jackson</div>
+                                </div>
+                                <span class="disclosure-indicator">›</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ipod-now-playing-view" style="display: none;">
+                        <div class="ipod-header-bar now-playing-header">
+                             <button class="ipod-back-btn" onclick="closeNowPlaying()">‹ Songs</button>
+                            <span class="ipod-title">Now Playing</span>
+                        </div>
+                        <div class="now-playing-content">
+                            <div class="album-art-container">
+                                <div class="album-art" id="now-playing-art"></div>
+                                <div class="album-art-reflection" id="now-playing-art-reflection"></div>
+                            </div>
+                            <div class="track-info">
+                                <div class="track-title" id="now-playing-title">Stairway to Heaven</div>
+                                <div class="track-artist" id="now-playing-artist">Led Zeppelin - Led Zeppelin IV</div>
+                            </div>
+                            <div class="scrubber">
+                                <div class="time-elapsed">1:23</div>
+                                <div class="scrubber-bar">
+                                    <div class="scrubber-progress" style="width: 25%;"></div>
+                                </div>
+                                <div class="time-remaining">-6:37</div>
+                            </div>
+                            <div class="playback-controls">
+                                <button class="prev-btn"></button>
+                                <button class="play-pause-btn pause"></button>
+                                <button class="next-btn"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="messages-screen">
+                <div class="app-content messages-content">
+                    <div class="messages-list-view">
+                        <div class="messages-header-bar">
+                            <button class="messages-edit-btn">Edit</button>
+                            <span class="messages-title">Messages</span>
+                            <button class="messages-new-btn"></button>
+                        </div>
+                        <div class="messages-list">
+                            <div class="conversation-cell" onclick="openThread('siri')">
+                                <div class="cell-content">
+                                    <div class="contact-name">Siri</div>
+                                    <div class="message-preview">What can I help you with?</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                            <div class="conversation-cell" onclick="openThread('appleseed')">
+                                <div class="cell-content">
+                                    <div class="contact-name">John</div>
+                                    <div class="message-preview">Great! Just added the iOS 6 Messages UI</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <div class="timestamp"></div>
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                            <div class="conversation-cell" onclick="openThread('jobs')">
+                                <div class="cell-content">
+                                    <div class="contact-name">Steve Jobs</div>
+                                    <div class="message-preview">We're making the bubbles perfectly round</div>
+                                </div>
+                                <div class="cell-meta">
+                                    <div class="timestamp"></div>
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="message-thread-view" style="display: none;">
+                         <div class="messages-header-bar thread-header">
+                            <button class="messages-back-btn" onclick="closeThread()"><span class="back-arrow">‹</span> Back</button>
+                            <div class="messages-title thread-title" id="thread-contact-name"></div>
+                            <button class="thread-contact-btn">📞</button>
+                        </div>
+                        <div class="message-bubbles-container">
+                            <!-- Bubbles will be injected by JS -->
+                        </div>
+                        <div class="message-input-area">
+                            <input type="text" id="message-input-field" placeholder="Message" readonly>
+                            <button id="message-send-btn" disabled>Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="photos-screen">
+                <div class="app-header">
+                    <span>Camera Roll</span>
+                </div>
+                <div class="app-content" style="padding: 0; background: #f7f7f7;">
+                    <div class="photos-header"></div>
+                    <div class="photos-grid">
+                        <div class="photo-thumbnail" onclick="openPhotoViewer(0)">
+                            <img src="bliss.jpg" alt="Photo 1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Photo Viewer -->
+            <div class="photo-viewer" id="photoViewer">
+                <div class="photo-controls">
+                    <div class="photo-nav-bar">
+                        <button class="photo-back-btn" onclick="closePhotoViewer()">
+                            ‹ Photos
+                        </button>
+                        <button class="photo-action-btn">
+                            Edit
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="photo-display" onclick="togglePhotoControls()">
+                    <img id="currentPhoto" src="" alt="Current Photo">
+                </div>
+                
+                <div class="photo-controls">
+                    <div class="photo-filmstrip">
+                        <div class="filmstrip-indicator">
+                            <div class="filmstrip-dot active" onclick="showPhoto(0)"></div>
+                            <div class="filmstrip-dot" onclick="showPhoto(1)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="camera-screen">
+                <div class="camera-viewfinder">
+                    <video id="cameraVideo" autoplay playsinline></video>
+                    <div id="camera-flash-overlay"></div>
+                </div>
+                <div class="camera-top-bar">
+                    <button class="camera-options-btn">Options</button>
+                    <button class="camera-flash-btn">⚡ Off</button>
+                </div>
+                <div class="camera-bottom-bar">
+                    <div class="camera-roll-thumbnail" onclick="openApp('photos')">
+                        <img id="cameraRollPreview" src="bliss.jpg" alt="Camera Roll Preview">
+                    </div>
+                    <div class="camera-shutter-button" onclick="takePhoto()">
+                        <div class="shutter-inner-ring"></div>
+                    </div>
+                    <div class="camera-mode-switch">
+                        <div class="switch-handle"></div>
+                        <span class="mode-label photo-mode">📷</span>
+                        <span class="mode-label video-mode">📹</span>
+                    </div>
+                </div>
+                <canvas id="photoCanvas" style="display: none;"></canvas>
+            </div>
+            
+            <div class="app-screen" id="settings-screen">
+                <div class="app-header settings-header">
+                    <span>Settings</span>
+                </div>
+                <div class="app-content settings-content">
+                    <div class="settings-section">
+                        <div class="settings-section-header">General</div>
+                        <div class="settings-group">
+                            <div class="settings-cell" onclick="toggleSetting('airplane')">
+                                <div class="settings-cell-content">
+                                    <span>Airplane Mode</span>
+                                    <div class="toggle-switch" id="airplane-toggle">
+                                        <div class="toggle-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Wi-Fi</span>
+                                    <div class="settings-detail">
+                                        <span class="detail-text">On</span>
+                                        <span class="disclosure-indicator">›</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Bluetooth</span>
+                                    <div class="settings-detail">
+                                        <span class="detail-text">On</span>
+                                        <span class="disclosure-indicator">›</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-section-header">Display & Brightness</div>
+                        <div class="settings-group">
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Auto-Brightness</span>
+                                    <div class="toggle-switch active" id="brightness-toggle">
+                                        <div class="toggle-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-cell brightness-cell">
+                                <div class="settings-cell-content">
+                                    <div class="brightness-slider">
+                                        <span class="brightness-icon dim">☀</span>
+                                        <input type="range" class="slider" min="0" max="100" value="70">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-section-header">Privacy</div>
+                        <div class="settings-group">
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Location Services</span>
+                                    <div class="settings-detail">
+                                        <span class="detail-text">On</span>
+                                        <span class="disclosure-indicator">›</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Contacts</span>
+                                    <span class="disclosure-indicator">›</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-section-header">About</div>
+                        <div class="settings-group">
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Version</span>
+                                    <span class="detail-text">6.1.3</span>
+                                </div>
+                            </div>
+                            <div class="settings-cell">
+                                <div class="settings-cell-content">
+                                    <span>Made by FaultyArrow on Websim :)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="notes-screen">
+                <div class="app-content notes-content">
+                    <div class="notes-nav-bar">
+                        <div></div>
+                        <div class="notes-title">Notes</div>
+                        <button class="notes-add-btn" onclick="createNewNote()">+</button>
+                    </div>
+                    
+                    <div class="notes-list" id="notesList">
+                        <div class="note-item" onclick="openNote(0)">
+                            <div class="note-title">Welcome to Notes</div>
+                            <div class="note-preview">This is your first note. Tap to edit or create a new one...</div>
+                            <div class="note-date">Today 12:00 PM</div>
+                        </div>
+                        <div class="note-item" onclick="openNote(1)">
+                            <div class="note-title">Shopping List</div>
+                            <div class="note-preview">Milk, Bread, Eggs, Butter, Coffee beans...</div>
+                            <div class="note-date">Yesterday 3:45 PM</div>
+                        </div>
+                        <div class="note-item" onclick="openNote(2)">
+                            <div class="note-title">Meeting Notes</div>
+                            <div class="note-preview">Project deadline moved to next Friday. Update design...</div>
+                            <div class="note-date">Nov 15 9:30 AM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="note-editor" id="noteEditor">
+                        <div class="note-editor-nav">
+                            <button class="note-back-btn" onclick="closeNoteEditor()">
+                                ‹ Notes
+                            </button>
+                            <button class="note-done-btn" onclick="saveNote()">Done</button>
+                        </div>
+                        
+                        <div class="note-editor-content">
+                            <input type="text" 
+                                   class="note-title-input" 
+                                   id="noteTitleInput" 
+                                   placeholder="Title">
+                            <textarea class="note-body-input" 
+                                      id="noteBodyInput" 
+                                      placeholder="Start typing your note..."></textarea>
+                        </div>
+                        
+                        <div class="note-toolbar">
+                            <button class="toolbar-btn" onclick="formatText('bold')">B</button>
+                            <button class="toolbar-btn" onclick="formatText('italic')">I</button>
+                            <button class="toolbar-btn" onclick="formatText('bullet')">•</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="maps-screen">
+                <div class="app-content maps-content">
+                    <div class="maps-top-bar">
+                        <button class="maps-btn directions-btn">
+                            <img src="directions_icon.png" alt="Directions">
+                        </button>
+                        <div class="maps-search-bar">
+                            <input type="text" placeholder="Search">
+                            <img src="search_icon_maps.png" class="maps-search-icon">
+                        </div>
+                        <div class="maps-search-options">
+                            <button class="maps-search-btn">Search</button>
+                            <button class="maps-bookmarks-btn">📖</button>
+                        </div>
+                    </div>
+
+                    <div class="maps-view">
+                        <img src="map_placeholder.png" alt="Map View" class="map-image">
+                    </div>
+
+                    <div class="maps-bottom-toolbar">
+                        <button class="maps-toolbar-btn location-btn">
+                            <img src="location_arrow_icon.png" alt="Location">
+                        </button>
+                        <div class="maps-view-toggle">
+                            <button class="toggle-btn active">Standard</button>
+                            <button class="toggle-btn">Hybrid</button>
+                            <button class="toggle-btn">Satellite</button>
+                        </div>
+                        <button class="maps-toolbar-btn settings-btn">
+                            <img src="page_curl_icon.png" alt="Settings">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="stocks-screen">
+                <div class="app-header stocks-header">
+                    <span>Stocks</span>
+                </div>
+                <div class="app-content stocks-content">
+                    <div class="stock-chart-container">
+                        <div class="company-info">
+                            <div class="company-name" id="stock-company-label">Apple Inc. (AAPL)</div>
+                            <div class="last-updated">Last updated: Just now</div>
+                        </div>
+                        <div class="stock-chart">
+                            <img src="stock_chart_placeholder.png" alt="Stock chart" id="stock-chart-img">
+                        </div>
+                        <div class="chart-time-period" id="chart-time-label">1D</div>
+                    </div>
+                    
+                    <div class="stock-list">
+                        <div class="stock-item active" data-symbol="AAPL" data-company="Apple Inc.">
+                            <div class="stock-info">
+                                <div class="stock-symbol">AAPL</div>
+                                <div class="stock-company-name">Apple Inc.</div>
+                            </div>
+                            <div class="stock-price-info">
+                                <div class="stock-price">171.48</div>
+                                <div class="stock-change positive">+1.83 (1.08%)</div>
+                            </div>
+                        </div>
+                        <div class="stock-item" data-symbol="GOOG" data-company="Alphabet Inc.">
+                            <div class="stock-info">
+                                <div class="stock-symbol">GOOG</div>
+                                <div class="stock-company-name">Alphabet Inc.</div>
+                            </div>
+                            <div class="stock-price-info">
+                                <div class="stock-price">177.93</div>
+                                <div class="stock-change negative">-1.22 (0.68%)</div>
+                            </div>
+                        </div>
+                        <div class="stock-item" data-symbol="MSFT" data-company="Microsoft Corp.">
+                            <div class="stock-info">
+                                <div class="stock-symbol">MSFT</div>
+                                <div class="stock-company-name">Microsoft Corp.</div>
+                            </div>
+                            <div class="stock-price-info">
+                                <div class="stock-price">427.56</div>
+                                <div class="stock-change positive">+2.11 (0.49%)</div>
+                            </div>
+                        </div>
+                        <div class="stock-item" data-symbol="AMZN" data-company="Amazon.com, Inc.">
+                            <div class="stock-info">
+                                <div class="stock-symbol">AMZN</div>
+                                <div class="stock-company-name">Amazon.com, Inc.</div>
+                            </div>
+                            <div class="stock-price-info">
+                                <div class="stock-price">184.65</div>
+                                <div class="stock-change negative">-0.25 (0.14%)</div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="stocks-bottom-toolbar">
+                         <div class="stocks-segmented-control">
+                            <div class="segment active" data-period="1d">1d</div>
+                            <div class="segment" data-period="1w">1w</div>
+                            <div class="segment" data-period="1m">1m</div>
+                            <div class="segment" data-period="3m">3m</div>
+                            <div class="segment" data-period="6m">6m</div>
+                            <div class="segment" data-period="1y">1y</div>
+                         </div>
+                         <img src="info_icon.png" class="stocks-info-btn">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="weather-screen">
+                <div class="app-content weather-content">
+                    <div class="weather-page active">
+                        <div class="weather-widget">
+                            <div class="location">Cupertino</div>
+                            <div class="condition">Partly Cloudy</div>
+                            <div class="temperature">72°</div>
+                            <div class="high-low">
+                                <span class="day">Friday</span>
+                                <span class="high">H 78°</span>
+                                <span class="low">L 64°</span>
+                            </div>
+                        </div>
+                        <div class="hourly-forecast">
+                            <div class="hour-item">
+                                <div class="time">Now</div>
+                                <div class="icon">⛅</div>
+                                <div class="temp">72°</div>
+                            </div>
+                            <div class="hour-item">
+                                <div class="time">1 PM</div>
+                                <div class="icon">☀️</div>
+                                <div class="temp">75°</div>
+                            </div>
+                            <div class="hour-item">
+                                <div class="time">2 PM</div>
+                                <div class="icon">☀️</div>
+                                <div class="temp">77°</div>
+                            </div>
+                            <div class="hour-item">
+                                <div class="time">3 PM</div>
+                                <div class="icon">☀️</div>
+                                <div class="temp">78°</div>
+                            </div>
+                             <div class="hour-item">
+                                <div class="time">4 PM</div>
+                                <div class="icon">☀️</div>
+                                <div class="temp">76°</div>
+                            </div>
+                             <div class="hour-item">
+                                <div class="time">5 PM</div>
+                                <div class="icon">⛅</div>
+                                <div class="temp">74°</div>
+                            </div>
+                        </div>
+                        <div class="daily-forecast">
+                             <div class="daily-item">
+                                <div class="day">Saturday</div>
+                                <div class="icon">☀️</div>
+                                <div class="temps"><span class="high">82°</span> <span class="low">66°</span></div>
+                            </div>
+                            <div class="daily-item">
+                                <div class="day">Sunday</div>
+                                <div class="icon">⛅</div>
+                                <div class="temps"><span class="high">79°</span> <span class="low">63°</span></div>
+                            </div>
+                            <div class="daily-item">
+                                <div class="day">Monday</div>
+                                <div class="icon">⛅</div>
+                                <div class="temps"><span class="high">75°</span> <span class="low">62°</span></div>
+                            </div>
+                            <div class="daily-item">
+                                <div class="day">Tuesday</div>
+                                <div class="icon">🌧️</div>
+                                <div class="temps"><span class="high">68°</span> <span class="low">56°</span></div>
+                            </div>
+                            <div class="daily-item">
+                                <div class="day">Wednesday</div>
+                                <div class="icon">☀️</div>
+                                <div class="temps"><span class="high">80°</span> <span class="low">65°</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weather-bottom-toolbar">
+                        <div class="weather-brand"></div>
+                         <div class="weather-page-indicators">
+                            <div class="dot active"></div>
+                        </div>
+                        <div class="weather-info-button">i</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="youtube-screen">
+                <div class="app-content youtube-content">
+                    <div class="youtube-header-bar">
+                        <img src="youtubelogo.png" alt="YouTube Logo" class="youtube-logo">
+                    </div>
+
+                    <div class="youtube-segmented-control">
+                        <div class="youtube-segment active">⭐️
+                          Featured</div>
+                        <div class="youtube-segment">🎦
+                          My Videos</div>
+                        <div class="youtube-segment">🔎Search</div>
+                    </div>
+
+                    <div class="youtube-video-list">
+                        <!-- Video Item 1 -->
+                        <div class="youtube-video-cell">
+                            <div class="video-thumbnail">
+                                <img src="play_button_old.png" class="play-button-overlay" alt="Play">
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">Epic Sax Guy (HD)</div>
+                                <div class="video-details">by SaxLover123 • 10.2M views</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Item 2 -->
+                        <div class="youtube-video-cell">
+                            <div class="video-thumbnail cat-video">
+                                <img src="play_button_old.png" class="play-button-overlay" alt="Play">
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">Keyboard Cat! The Original!</div>
+                                <div class="video-details">by fatso • 25.6M views</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Video Item 3 -->
+                        <div class="youtube-video-cell">
+                            <div class="video-thumbnail space-video">
+                                <img src="play_button_old.png" class="play-button-overlay" alt="Play">
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">First Moon Landing 1969</div>
+                                <div class="video-details">by NASA • 8.1M views</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Item 4 -->
+                        <div class="youtube-video-cell">
+                            <div class="video-thumbnail rick-video">
+                                <img src="play_button_old.png" class="play-button-overlay" alt="Play">
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">Never Gonna Give You Up</div>
+                                <div class="video-details">by RickAstleyVEVO • 1.2B views</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Item 5 -->
+                        <div class="youtube-video-cell">
+                            <div class="video-thumbnail charlie-video">
+                                <img src="play_button_old.png" class="play-button-overlay" alt="Play">
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">Charlie bit my finger - again !</div>
+                                <div class="video-details">by HDCYT • 888M views</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="youtube-bottom-toolbar">
+                        <div class="youtube-toolbar-item">
+                            <img src="home_icon_yt.png" alt="Home">
+                            <span></span>
+                        </div>
+                        <div class="youtube-toolbar-item">
+                            <img src="search_icon_yt.png" alt="Search">
+                            <span></span>
+                        </div>
+                        <div class="youtube-toolbar-item">
+                            <img src="upload_icon_red.png" alt="Upload">
+                            <span></span>
+                        </div>
+                        <div class="youtube-toolbar-item">
+                            <img src="favorites_icon_yt.png" alt="Favorites">
+                            <span></span>
+                        </div>
+                        <div class="youtube-toolbar-item">
+                            <img src="profile_icon_yt.png" alt="Profile">
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="instagram-screen">
+                <div class="app-content instagram-content">
+                    <div class="instagram-header-bar">
+                        <div class="header-icon left">📷</div>
+                        <div class="header-title">Instagram</div>
+                        <div class="header-icon right">✉️</div>
+                    </div>
+                    <div class="instagram-feed">
+                        <p class="feed-message">Your feed would appear here.</p>
+                        <p class="feed-message">Pull down to refresh.</p>
+                        <div class="feed-post">
+                            <div class="post-header">
+                                <div class="post-avatar"></div>
+                                <div class="post-username">faulty_arrow</div>
+                            </div>
+                            <div class="post-image"></div>
+                            <div class="post-actions">
+                                <span>❤️ Like</span>
+                                <span>💬 Comment</span>
+                                <span>🔗 Share</span>
+                            </div>
+                            <div class="post-caption">
+                                <span class="post-username">faulty_arrow</span> This is a sample post caption. #2010s #nostalgia
+                            </div>
+                        </div>
+                        <div class="feed-post">
+                            <div class="post-header">
+                                <div class="post-avatar"></div>
+                                <div class="post-username">travel_bug</div>
+                            </div>
+                            <div class="post-image travel-image"></div>
+                            <div class="post-actions">
+                                <span>❤️ Like</span>
+                                <span>💬 Comment</span>
+                                <span>🔗 Share</span>
+                            </div>
+                            <div class="post-caption">
+                                <span class="post-username">travel_bug</span> Just got back from an amazing trip to the mountains! 🏔️ #travel #adventure #nature
+                            </div>
+                        </div>
+                        <div class="feed-post">
+                            <div class="post-header">
+                                <div class="post-avatar"></div>
+                                <div class="post-username">foodie_life</div>
+                            </div>
+                            <div class="post-image food-image"></div>
+                            <div class="post-actions">
+                                <span>❤️ Like</span>
+                                <span>💬 Comment</span>
+                                <span>🔗 Share</span>
+                            </div>
+                            <div class="post-caption">
+                                <span class="post-username">foodie_life</span> This pasta was to die for! 🍝 #food #foodstuff #italianfood
+                            </div>
+                        </div>
+                        <div class="feed-post">
+                            <div class="post-header">
+                                <div class="post-avatar"></div>
+                                <div class="post-username">cute_pets_daily</div>
+                            </div>
+                            <div class="post-image pet-image"></div>
+                            <div class="post-actions">
+                                <span>❤️ Like</span>
+                                <span>💬 Comment</span>
+                                <span>🔗 Share</span>
+                            </div>
+                            <div class="post-caption">
+                                <span class="post-username">cute_pets_daily</span> My cat is the cutest! 😻 #catsofinstagram #pets #cute
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instagram-tab-bar">
+                        <div class="tab-item active">
+                            <div class="tab-icon">🏠</div>
+                            <div class="tab-label">Home</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">🔍</div>
+                            <div class="tab-label">Search</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">📸</div>
+                            <div class="tab-label">Camera</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">❤️</div>
+                            <div class="tab-label">Likes</div>
+                        </div>
+                        <div class="tab-item">
+                            <div class="tab-icon">👤</div>
+                            <div class="tab-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="appstore-screen">
+                <div class="app-header appstore-header">
+                    <span>Featured</span>
+                </div>
+                <div class="app-content appstore-content">
+                    <div class="appstore-featured">
+                        <div class="appstore-search-bar">
+                            <input type="text" placeholder="Search">
+                        </div>
+                        <div class="featured-banner">
+                            <div class="banner-title">New and Noteworthy</div>
+                            <div class="banner-subtitle">Great apps, updated weekly</div>
+                        </div>
+                        
+                        <div class="app-cards">
+                            <div class="app-card" data-app-id="minecraft">
+                                <div class="app-card-icon">
+                                    <img src="minecraft_icon.png" alt="Minecraft">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Minecraft PE</div>
+                                    <div class="app-card-category">Games</div>
+                                    <div class="app-card-rating">★★★★★</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$6.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="angrybirds">
+                                <div class="app-card-icon">
+                                    <img src="angry_birds_icon.png" alt="Angry Birds">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Angry Birds</div>
+                                    <div class="app-card-category">Games</div>
+                                    <div class="app-card-rating">★★★★★</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$0.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="geometrydash">
+                                <div class="app-card-icon">
+                                    <img src="geometry_dash_icon.png" alt="Geometry Dash">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Geometry Dash</div>
+                                    <div class="app-card-category">Games</div>
+                                    <div class="app-card-rating">★★★★☆</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$1.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="fruitninja">
+                                <div class="app-card-icon">
+                                    <img src="fruit_ninja_icon.png" alt="Fruit Ninja">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Fruit Ninja</div>
+                                    <div class="app-card-category">Games</div>
+                                    <div class="app-card-rating">★★★★★</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$0.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="instagram">
+                                <div class="app-card-icon">
+                                    <img src="instagram.png" alt="Instagram">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Instagram</div>
+                                    <div class="app-card-category">Photo & Video</div>
+                                    <div class="app-card-rating">★★★★☆</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag free">FREE</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="youtube">
+                                <div class="app-card-icon">
+                                    <img src="youtube.png" alt="YouTube">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">YouTube</div>
+                                    <div class="app-card-category">Entertainment</div>
+                                    <div class="app-card-rating">★★★★★</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag free">FREE</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="calculatorpro">
+                                <div class="app-card-icon">
+                                    <img src="calculator.png" alt="Calculator Pro">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Calculator+</div>
+                                    <div class="app-card-category">Utilities</div>
+                                    <div class="app-card-rating">★★★★☆</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$2.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="app-card" data-app-id="weatherpro">
+                                <div class="app-card-icon">
+                                    <img src="weather.png" alt="Weather Plus">
+                                </div>
+                                <div class="app-card-info">
+                                    <div class="app-card-title">Weather Pro</div>
+                                    <div class="app-card-category">Weather</div>
+                                    <div class="app-card-rating">★★★★★</div>
+                                </div>
+                                <div class="app-card-price">
+                                    <div class="price-tag paid">$1.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appstore-detail-view" style="display: none;">
+                        <div class="appstore-detail-content">
+                            <div class="app-main-info">
+                                <img class="app-detail-icon" id="app-detail-icon" src="">
+                                <div class="app-detail-meta">
+                                    <div class="app-detail-title" id="app-detail-title"></div>
+                                    <div class="app-detail-developer" id="app-detail-developer"></div>
+                                    <div class="app-detail-category" id="app-detail-category"></div>
+                                </div>
+                                <div class="app-detail-action">
+                                    <div class="price-tag" id="app-detail-price"></div>
+                                </div>
+                            </div>
+                            <div class="app-detail-segmented-control">
+                                <div class="segment active">Details</div>
+                                <div class="segment">Reviews</div>
+                            </div>
+                            <div class="app-detail-description">
+                                <p id="app-detail-description"></p>
+                            </div>
+                            <div class="app-detail-screenshots">
+                                <div class="screenshots-header">Screenshots</div>
+                                <div class="screenshots-container" id="app-detail-screenshots">
+                                    <!-- screenshots will be injected here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="appstore-tab-bar">
+                        <div class="tab-item active">Featured</div>
+                        <div class="tab-item">Categories</div>
+                        <div class="tab-item">Top 25</div>
+                        <div class="tab-item">Updates</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="flappybird-screen">
+                <div class="app-content flappybird-content">
+                    <div id="flappybird-score" style="display: none;">0</div>
+                    <canvas id="flappybird-canvas"></canvas>
+                    <div id="flappybird-menu">
+                        <img src="FBlogo.png" alt="Flappy Bird Logo" id="flappybird-logo">
+                        <button id="flappybird-play-btn">Play</button>
+                    </div>
+                    <div id="flappybird-game-over" style="display: none;">
+                        <div class="game-over-banner">Game Over</div>
+                        <div id="flappybird-final-score"></div>
+                        <button id="flappybird-restart-btn">Restart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-screen" id="info-screen">
+                <div class="app-header">
+                    <span>Info</span>
+                </div>
+                <div class="app-content info-content">
+                    <div class="info-header">
+                        <div class="info-title">iOS Simulator by faultyarrow</div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-section-title">✅ Working Features</div>
+                        <div class="info-text">
+                            - Home screen navigation<br>
+                            - Most apps UI<br>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-section-title">⚠️ In Progress</div>
+                        <div class="info-text">
+                            - Camera photo capture<br>
+                            - Notes app persistence<br>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-section-title">🔜 Planned</div>
+                        <div class="info-text">
+                            - Safari browser mockup<br>
+                            - Planned UI Rework: Phone, Camera.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-screen" id="chess-screen">
+                <div class="app-header" id="chess-header">
+                    <span>Chess</span>
+                </div>
+                <div class="app-content chess-content">
+                   <div id="chess-menu">
+                        <div class="chess-menu-title">Select Difficulty</div>
+                        <button class="chess-difficulty-btn" data-difficulty="0">Easy</button>
+                        <button class="chess-difficulty-btn" data-difficulty="1">Medium</button>
+                        <button class="chess-difficulty-btn" data-difficulty="2">Hard</button>
+                    </div>
+                    <div id="chess-game-view" style="display: none;">
+                        <div id="chess-board" class="chess-board"></div>
+                        <div id="chess-status" class="chess-status">White to move</div>
+                        <button id="chess-new-game-btn" class="chess-new-game-btn">New Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="home-btn" onclick="closeApp()"></div>
+        <div class="lock-btn" onclick="lockScreen()"></div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.2/chess.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
